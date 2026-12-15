@@ -662,9 +662,10 @@ type PollActivityTaskQueueResponse struct {
 	// ID of the activity run (applicable for standalone activities only)
 	ActivityRunId                       string                              `protobuf:"bytes,20,opt,name=activity_run_id,json=activityRunId,proto3" json:"activity_run_id,omitempty"`
 	PropagatedNexusSerializationContext *v17.PropagatedSerializationContext `protobuf:"bytes,21,opt,name=propagated_nexus_serialization_context,json=propagatedNexusSerializationContext,proto3" json:"propagated_nexus_serialization_context,omitempty"`
-	// Handoff attempt within the activity attempt. Zero when handoff options are absent.
+	// Handoff attempt within the activity attempt. Starts at 1 when handoff options
+	// are set and is zero when they are absent.
 	HandoffAttempt int32 `protobuf:"varint,22,opt,name=handoff_attempt,json=handoffAttempt,proto3" json:"handoff_attempt,omitempty"`
-	// Normalized handoff options for this activity task.
+	// Effective handoff options after the server applies retry defaults and timeout limits.
 	HandoffOptions *v18.HandoffOptions `protobuf:"bytes,23,opt,name=handoff_options,json=handoffOptions,proto3" json:"handoff_options,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache

@@ -1945,9 +1945,10 @@ type RecordActivityTaskStartedResponse struct {
 	ActivityRunId string `protobuf:"bytes,13,opt,name=activity_run_id,json=activityRunId,proto3" json:"activity_run_id,omitempty"`
 	// Nexus operation context for this activity, used by workers to select payload serialization.
 	NexusSerializationContext *v113.PropagatedSerializationContext `protobuf:"bytes,14,opt,name=nexus_serialization_context,json=nexusSerializationContext,proto3" json:"nexus_serialization_context,omitempty"`
-	// Handoff attempt within the activity attempt. Zero when handoff options are absent.
+	// Handoff attempt within the activity attempt. Starts at 1 when handoff options
+	// are set and is zero when they are absent.
 	HandoffAttempt int32 `protobuf:"varint,15,opt,name=handoff_attempt,json=handoffAttempt,proto3" json:"handoff_attempt,omitempty"`
-	// Normalized handoff options for this activity task.
+	// Effective handoff options after the server applies retry defaults and timeout limits.
 	HandoffOptions *v117.HandoffOptions `protobuf:"bytes,16,opt,name=handoff_options,json=handoffOptions,proto3" json:"handoff_options,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
